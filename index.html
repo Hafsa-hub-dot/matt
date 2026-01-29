@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مطوية قيم الفيزياء الرمضانية | مدرسة العب الثانوية للبنات</title>
+
+  <!-- خطوط: رقعة + خط عربي رسمي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#f6fbf7;
+      --bg2:#eef8f1;
+      --card:#ffffffcc;
+      --card2:#ffffffa6;
+      --line:#cfe9d6;
+      --deep:#0b3d2e;
+      --txt:#103b2f;
+      --muted:#3b6b5b;
+
+      --green:#2f7d5f;
+      --mint:#7fd6b5;
+      --gold:#d9b25f;
+
+      --shadow: 0 18px 45px rgba(13, 61, 46, .14);
+      --shadow2: 0 10px 26px rgba(13, 61, 46, .10);
+
+      --r: 22px;
+      --r2: 30px;
+
+      --H: "Aref Ruqaa Ink", serif;
+      --B: "Amiri", serif;
+      
+      /* إضافة للمعالجة */
+      --vh: 1vh;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+    
+    html,body{
+      height:100%;
+      overflow:hidden;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      width:100vw;
+      min-height:100dvh;
+      overflow-x:hidden;
+      overflow-y:auto;
+      background:
+        radial-gradient(900px 600px at 20% 15%, #ffffff 0%, transparent 55%),
+        radial-gradient(900px 650px at 85% 25%, rgba(127,214,181,.35) 0%, transparent 55%),
+        radial-gradient(900px 650px at 25% 85%, rgba(217,178,95,.20) 0%, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      color:var(--txt);
+      font-family: var(--B);
+      -webkit-tap-highlight-color: transparent;
+      user-select:none;
+      touch-action: manipulation;
+    }
+
+    /* === التحسينات الجديدة === */
+    .particles{
+      position:fixed; inset:0; pointer-events:none; z-index:-2;
+      opacity: 0.4;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(127,214,181,.15) 0px, transparent 3px),
+        radial-gradient(circle at 80% 70%, rgba(217,178,95,.10) 0px, transparent 3px);
+      background-size: 120px 120px;
+      animation: floatParticles 25s infinite linear;
+    }
+    @keyframes floatParticles {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-20px, 15px) scale(1.03); }
+      66% { transform: translate(15px, -10px) scale(0.98); }
+    }
+
+    .islamic-pattern{
+      position:fixed; inset:0; pointer-events:none; z-index:-1;
+      opacity:0.035;
+      background-image:
+        radial-gradient(circle at center, var(--deep) 1.5px, transparent 1.5px),
+        radial-gradient(circle at center, var(--deep) 1.5px, transparent 1.5px);
+      background-size: 60px 60px, 100px 100px;
+      background-position: 0 0, 30px 30px;
+      transform: rotate(15deg);
+    }
+
+    .topRibbon{
+      position:fixed; inset:0 0 auto 0; height:70px; z-index:5; pointer-events:none;
+      background: linear-gradient(90deg, rgba(47,125,95,.14), rgba(217,178,95,.10), rgba(127,214,181,.14));
+      border-bottom: 1px solid rgba(47,125,95,.12);
+      mask-image: radial-gradient(1200px 90px at 50% 0%, #000 60%, transparent 100%);
+    }
+
+    /* التطبيق - تحسينات Full Screen */
+    .wrap{
+      height: calc(100vh - 36px);
+      max-height: 100dvh;
+      display:grid;
+      grid-template-columns: 380px 1fr;
+      gap:18px;
+      padding:18px;
+      box-sizing: border-box;
+      overflow:hidden;
+    }
+
+    .panel{
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border:1.5px solid rgba(47,125,95,.16);
+      border-radius: var(--r2);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+      min-height:0;
+      height:100%;
+      animation: panelAppear 0.8s ease-out;
+    }
+    @keyframes panelAppear {
+      0% { opacity:0; transform:translateY(20px); }
+      100% { opacity:1; transform:translateY(0); }
+    }
+
+    /* يسار */
+    .brand{
+      padding:16px 18px;
+      border-bottom:1px solid rgba(47,125,95,.14);
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .logo{
+      width:56px; height:56px;
+      border-radius:18px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(127,214,181,.38), rgba(217,178,95,.18));
+      border:1.5px solid rgba(47,125,95,.18);
+      box-shadow: var(--shadow2);
+      font-size:28px;
+      animation: logoFloat 4s infinite ease-in-out;
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .brandTxt{min-width:0}
+    .brandTxt h2{
+      margin:0;
+      font-family: var(--H);
+      font-size: 26px;
+      color: var(--deep);
+      line-height:1.2;
+    }
+    .brandTxt p{
+      margin:8px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight:700;
+      line-height:1.4;
+    }
+
+    .miniBar{
+      padding:12px 18px 16px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      border-bottom:1px solid rgba(47,125,95,.14);
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      padding:11px 14px;
+      border-radius: 16px;
+      font-family: var(--B);
+      font-weight:700;
+      font-size: 15px;
+      color: var(--deep);
+      background: linear-gradient(135deg, rgba(127,214,181,.40), rgba(255,255,255,.70));
+      border:1.5px solid rgba(47,125,95,.16);
+      box-shadow: var(--shadow2);
+      transition: all .3s ease;
+      white-space:nowrap;
+      position:relative;
+      overflow:hidden;
+    }
+    .btn::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+      transform:translateX(-100%);
+    }
+    .btn:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(13,61,46,.2);
+    }
+    .btn:hover::after{
+      animation: shimmerBtn 0.8s ease;
+    }
+    @keyframes shimmerBtn {
+      100% { transform: translateX(100%); }
+    }
+    .btn.secondary{
+      background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+    }
+
+    /* التقييم */
+    .rating{
+      padding:16px 18px;
+      border-bottom:1px solid rgba(47,125,95,.14);
+      display:grid;
+      gap:12px;
+    }
+    .rating .ttl{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .rating .ttl b{
+      font-family: var(--H);
+      font-size: 22px;
+      color: var(--deep);
+    }
+    .rating small{
+      color:var(--muted); 
+      font-weight:700;
+      font-size: 14px;
+    }
+    .stars{
+      display:flex; gap:10px; justify-content:center;
+    }
+    .star{
+      width:48px; height:48px;
+      border-radius: 16px;
+      border:1.5px solid rgba(47,125,95,.16);
+      background: rgba(255,255,255,.70);
+      cursor:pointer;
+      display:grid; place-items:center;
+      font-size: 24px;
+      transition: all .3s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .star:hover{
+      transform: translateY(-3px) scale(1.08);
+      box-shadow: 0 12px 30px rgba(217,178,95,.25);
+    }
+    .star.on{
+      background: linear-gradient(135deg, rgba(217,178,95,.3), rgba(255,255,255,.7));
+      border-color: rgba(217,178,95,.45);
+      color: var(--deep);
+    }
+    .star.on::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background: radial-gradient(circle at center, rgba(255,255,255,.8) 10%, transparent 70%);
+      animation: starPulse 1.5s infinite;
+    }
+    @keyframes starPulse {
+      0%, 100% { opacity:0.5; transform:scale(1); }
+      50% { opacity:0.8; transform:scale(1.2); }
+    }
+
+    /* شريط التقدم للتقييم */
+    .rating-bar{
+      height:7px;
+      background: rgba(47,125,95,.1);
+      border-radius:10px;
+      margin:10px 0;
+      overflow:hidden;
+    }
+    .rating-fill{
+      height:100%;
+      background: linear-gradient(90deg, var(--mint), var(--gold));
+      border-radius:10px;
+      transition: width 0.8s ease;
+      width:0%;
+    }
+
+    .thanks{
+      font-size: 15px;
+      color: var(--muted);
+      font-weight:800;
+      text-align:center;
+      padding-top:4px;
+      animation: thanksPulse 2s infinite;
+    }
+    @keyframes thanksPulse {
+      0%, 100% { opacity:1; }
+      50% { opacity:0.8; }
+    }
+
+    /* سجل الدخول */
+    .logHead{
+      padding:16px 18px 12px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .logHead h3{
+      margin:0;
+      font-family: var(--H);
+      font-size: 22px;
+      color: var(--deep);
+      line-height:1.2;
+    }
+    .note{
+      font-size: 15px;
+      color: var(--muted);
+      font-weight:800;
+      line-height:1.6;
+    }
+
+    .pill{
+      padding:9px 13px;
+      border-radius:999px;
+      background: rgba(127,214,181,.28);
+      border:1px solid rgba(47,125,95,.16);
+      font-weight:800;
+      color: var(--deep);
+      white-space:nowrap;
+      font-size:14px;
+      animation: pillGlow 3s infinite;
+    }
+    @keyframes pillGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(127,214,181,0); }
+      50% { box-shadow: 0 0 15px rgba(127,214,181,.3); }
+    }
+
+    .logList{
+      padding:12px 18px;
+      height: calc(100vh - 650px);
+      min-height: 200px;
+      max-height: 400px;
+      overflow-y: auto;
+      display:grid;
+      gap:12px;
+      align-content: start;
+    }
+
+    .logItem{
+      border-radius: 18px;
+      border:1.5px solid rgba(47,125,95,.14);
+      background: rgba(255,255,255,.74);
+      padding:12px 14px;
+      display:grid;
+      gap:6px;
+      box-shadow: 0 8px 20px rgba(13,61,46,.06);
+      transition: all .3s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .logItem::before{
+      content:'';
+      position:absolute;
+      left:0; top:0; bottom:0;
+      width:4px;
+      background: linear-gradient(to bottom, var(--mint), var(--gold));
+      opacity:0;
+      transition: opacity .3s ease;
+    }
+    .logItem:hover{
+      transform: translateX(-5px);
+      box-shadow: 0 15px 30px rgba(13,61,46,.1);
+    }
+    .logItem:hover::before{
+      opacity:1;
+    }
+    .logItem .top{
+      display:flex; justify-content:space-between; gap:12px; align-items:center;
+      font-weight:800; color: var(--deep);
+      font-size: 16px;
+    }
+    .logItem .meta{
+      font-size: 14px;
+      color: var(--muted);
+      font-weight:700;
+      line-height:1.4;
+    }
+
+    /* يمين */
+    .topbar{
+      padding:16px 18px;
+      border-bottom:1px solid rgba(47,125,95,.14);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .title h1{
+      margin:0;
+      font-family: var(--H);
+      font-size: 34px;
+      background: linear-gradient(45deg, var(--deep) 25%, var(--mint) 50%, var(--gold) 75%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      background-size: 200% auto;
+      animation: textShimmer 3s infinite linear;
+      line-height:1.2;
+    }
+    @keyframes textShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .title p{
+      margin:8px 0 0;
+      color: var(--muted);
+      font-weight:800;
+      font-size: 17px;
+      line-height:1.5;
+    }
+    .badge{
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid rgba(47,125,95,.16);
+      background: rgba(255,255,255,.70);
+      font-weight:900;
+      color: var(--deep);
+      font-size: 16px;
+      box-shadow: var(--shadow2);
+      white-space:nowrap;
+      animation: badgeBounce 2s infinite;
+    }
+    @keyframes badgeBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .stage{
+      padding:18px;
+      height: calc(100vh - 180px);
+      min-height:0;
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+    }
+
+    /* مطوية ثلاثية */
+    .foldWrap{
+      width:min(1100px, 98%);
+      height:100%;
+      position:relative;
+      display:grid;
+      place-items:center;
+    }
+
+    .hint{
+      position:absolute; top:8px; right:8px;
+      background: rgba(255,255,255,.78);
+      border:1px solid rgba(47,125,95,.14);
+      border-radius: 16px;
+      padding:11px 14px;
+      color: var(--muted);
+      font-weight:800;
+      font-size: 15px;
+      box-shadow: var(--shadow2);
+      z-index:2;
+      animation: hintFloat 3s infinite ease-in-out;
+    }
+    @keyframes hintFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .brochure{
+      width:100%;
+      height:100%;
+      max-height:100%;
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-radius: 28px;
+      overflow:hidden;
+      border:1.5px solid rgba(47,125,95,.16);
+      background: rgba(255,255,255,.62);
+      box-shadow: 0 30px 70px rgba(13,61,46,.12);
+      margin-top: 50px;
+      transform-origin: center;
+      animation: openBrochure 1s ease-out;
+    }
+    @keyframes openBrochure {
+      0% { 
+        transform: perspective(1000px) rotateY(90deg) scale(0.8);
+        opacity: 0;
+      }
+      100% { 
+        transform: perspective(1000px) rotateY(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .col{
+      padding:16px;
+      border-left:1px solid rgba(47,125,95,.12);
+      overflow:hidden;
+      display:grid;
+      grid-template-rows: auto 1fr;
+      min-height:0;
+      height:100%;
+      transition: background .5s ease;
+    }
+    .col:nth-child(1){
+      background: linear-gradient(135deg, 
+        rgba(127,214,181,.15) 0%,
+        rgba(255,255,255,.6) 50%,
+        rgba(255,255,255,.4) 100%);
+    }
+    .col:nth-child(2){
+      background: linear-gradient(135deg, 
+        rgba(217,178,95,.1) 0%,
+        rgba(255,255,255,.6) 50%,
+        rgba(255,255,255,.4) 100%);
+    }
+    .col:nth-child(3){
+      background: linear-gradient(135deg, 
+        rgba(47,125,95,.1) 0%,
+        rgba(255,255,255,.6) 50%,
+        rgba(255,255,255,.4) 100%);
+    }
+    .col:first-child{border-left:none}
+    .col:hover{
+      background: linear-gradient(135deg, 
+        rgba(255,255,255,.9) 0%,
+        rgba(255,255,255,.7) 50%,
+        rgba(255,255,255,.5) 100%);
+    }
+
+    .cap{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding-bottom:12px;
+      margin-bottom:12px;
+      border-bottom:1px solid rgba(47,125,95,.12);
+    }
+    .cap b{
+      font-family: var(--H);
+      font-size: 24px;
+      color: var(--deep);
+    }
+    .tag{
+      font-size: 13px;
+      font-weight:900;
+      color: var(--deep);
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(127,214,181,.26);
+      border:1px solid rgba(47,125,95,.12);
+      white-space:nowrap;
+      animation: tagPulse 2s infinite;
+    }
+    @keyframes tagPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .cards{
+      overflow-y: auto;
+      overflow-x: hidden;
+      height: calc(100% - 60px);
+      display:grid;
+      gap:14px;
+      align-content:start;
+    }
+
+    .card{
+      border-radius: 18px;
+      border:1.5px solid rgba(47,125,95,.14);
+      background: rgba(255,255,255,.78);
+      padding:14px 14px;
+      cursor:pointer;
+      box-shadow: 0 10px 22px rgba(13,61,46,.06);
+      transition: all .3s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      box-shadow: 0 20px 40px rgba(13,61,46,.15);
+      opacity:0;
+      transition: opacity .3s ease;
+      z-index:-1;
+    }
+    .card:hover{
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(13,61,46,.15);
+    }
+    .card:hover::after{
+      opacity:1;
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-family: var(--H);
+      font-size: 22px;
+      color: var(--deep);
+      position:relative;
+    }
+    .card h3::after{
+      content:'';
+      position:absolute;
+      bottom:-4px; right:0;
+      width:0;
+      height:2px;
+      background: linear-gradient(90deg, var(--mint), var(--gold));
+      transition: width .3s ease;
+    }
+    .card:hover h3::after{
+      width:100%;
+    }
+    .card p{
+      margin:0;
+      font-size: 16px;
+      font-weight:700;
+      color: var(--muted);
+      line-height:1.6;
+    }
+
+    /* أسفل اليمين */
+    .bottom{
+      padding:14px 18px;
+      border-top:1px solid rgba(47,125,95,.14);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .userBadge{
+      font-weight:900;
+      color: var(--deep);
+      background: linear-gradient(135deg, rgba(127,214,181,.22), rgba(217,178,95,.15));
+      border:1px solid rgba(47,125,95,.12);
+      padding:11px 14px;
+      border-radius: 18px;
+      box-shadow: var(--shadow2);
+      font-size: 15px;
+      position:relative;
+      overflow:hidden;
+    }
+    .userBadge::before{
+      content:'✨';
+      position:absolute;
+      left:-10px; top:50%;
+      transform:translateY(-50%);
+      opacity:0;
+      transition: all .3s ease;
+    }
+    .userBadge:hover::before{
+      opacity:1;
+      left:10px;
+    }
+
+    /* مودالات */
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(9, 34, 25, .25);
+      backdrop-filter: blur(12px);
+      display:none;
+      place-items:center;
+      padding:20px;
+      z-index:100;
+      animation: overlayFadeIn 0.3s ease;
+    }
+    @keyframes overlayFadeIn {
+      0% { opacity:0; backdrop-filter: blur(0px); }
+      100% { opacity:1; backdrop-filter: blur(12px); }
+    }
+    .overlay.show{display:grid;}
+    .modal{
+      width:min(980px, 96vw);
+      max-height: 90vh;
+      overflow:hidden;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.74));
+      border:1.5px solid rgba(47,125,95,.16);
+      box-shadow: 0 30px 80px rgba(13,61,46,.18);
+      display:grid;
+      grid-template-rows: auto 1fr auto;
+      transform-origin: center;
+      animation: modalAppear 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes modalAppear {
+      0% { transform: scale(0.7) translateY(50px); opacity:0; }
+      100% { transform: scale(1) translateY(0); opacity:1; }
+    }
+    .mTop{
+      padding:16px 18px;
+      display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+      border-bottom:1px solid rgba(47,125,95,.12);
+    }
+    .mTop h2{
+      margin:0;
+      font-family: var(--H);
+      font-size: 28px;
+      color: var(--deep);
+      line-height:1.3;
+    }
+    .mTop .note{
+      font-size: 16px;
+      line-height:1.7;
+    }
+    .x{
+      width:48px; height:48px;
+      border-radius: 16px;
+      border:1px solid rgba(47,125,95,.14);
+      background: rgba(255,255,255,.80);
+      cursor:pointer;
+      font-size: 24px;
+      font-weight:900;
+      color: var(--deep);
+      transition: all .2s ease;
+    }
+    .x:hover{
+      transform: rotate(90deg);
+      background: rgba(127,214,181,.3);
+    }
+    .mBody{
+      padding:16px 18px;
+      max-height: 60vh;
+      overflow-y: auto;
+      color: var(--txt);
+      font-weight:700;
+      line-height:1.8;
+      font-size: 17px;
+    }
+    .box{
+      background: linear-gradient(135deg, rgba(127,214,181,.18), rgba(217,178,95,.1));
+      border:1px solid rgba(47,125,95,.12);
+      border-radius: 18px;
+      padding:14px;
+      margin:12px 0;
+      color: var(--deep);
+      font-weight:800;
+      font-size: 16px;
+      position:relative;
+      overflow:hidden;
+      line-height:1.7;
+    }
+    .box::before{
+      content:'✨';
+      position:absolute;
+      top:5px; left:5px;
+      font-size:14px;
+      opacity:0.5;
+    }
+    .mBottom{
+      padding:14px 18px;
+      border-top:1px solid rgba(47,125,95,.12);
+      display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap;
+    }
+
+    /* بوابة الدخول */
+    .form{
+      display:grid;
+      gap:14px;
+      padding:8px 0;
+    }
+    label{
+      font-weight:900;
+      color: var(--deep);
+      font-size: 15px;
+      display:block;
+      margin-bottom:6px;
+    }
+    input, select{
+      width:100%;
+      padding:13px 15px;
+      border-radius: 16px;
+      border:1.5px solid rgba(47,125,95,.16);
+      background: rgba(255,255,255,.86);
+      font-family: var(--B);
+      font-size: 17px;
+      color: var(--deep);
+      outline:none;
+      transition: all .3s ease;
+    }
+    input:focus, select:focus{
+      border-color: rgba(47,125,95,.36);
+      box-shadow: 0 0 0 4px rgba(127,214,181,.25);
+      transform: translateY(-2px);
+    }
+
+    /* جدول بسيط في الإحصائيات */
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .statRow{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      border-radius: 16px;
+      border:1px solid rgba(47,125,95,.12);
+      background: rgba(255,255,255,.78);
+      font-weight:900;
+      color: var(--deep);
+      font-size: 15px;
+      transition: all .2s ease;
+    }
+    .statRow:hover{
+      transform: translateX(-5px);
+      background: rgba(127,214,181,.15);
+    }
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:16px;
+      border:1px solid rgba(47,125,95,.12);
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 8px 24px rgba(13,61,46,.08);
+    }
+    .table th, .table td{
+      padding:12px 14px;
+      border-bottom:1px solid rgba(47,125,95,.10);
+      text-align:right;
+      font-weight:800;
+      color: var(--deep);
+      font-size:15px;
+    }
+    .table th{
+      background: linear-gradient(135deg, rgba(127,214,181,.18), rgba(217,178,95,.1));
+      font-family: var(--H);
+      font-size:17px;
+    }
+    .table tr:last-child td{border-bottom:none;}
+    .table tr{
+      transition: background .2s ease;
+    }
+    .table tr:hover{
+      background: rgba(127,214,181,.1);
+    }
+
+    /* تأثيرات خاصة للنجوم */
+    .sparkle{
+      position:absolute;
+      width:6px; height:6px;
+      background:white;
+      border-radius:50%;
+      pointer-events:none;
+      opacity:0;
+      animation: sparklePop 0.5s ease-out;
+    }
+    @keyframes sparklePop {
+      0% { transform:scale(0); opacity:1; }
+      50% { opacity:1; }
+      100% { transform:scale(2); opacity:0; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- الخلفيات المحسنة بدون فوانيس -->
+  <div class="particles"></div>
+  <div class="islamic-pattern"></div>
+  <div class="topRibbon"></div>
+
+  <div class="wrap">
+    <!-- يسار -->
+    <aside class="panel">
+      <div class="brand">
+        <div class="logo">🌙</div>
+        <div class="brandTxt">
+          <h2>مطوية قيم الفيزياء</h2>
+          <p>مدرسة العب الثانوية للبنات · 2025 - 2026 · رمضان كريم</p>
+        </div>
+      </div>
+
+      <div class="miniBar">
+        <button class="btn secondary" id="btnWelcome">رسالة ترحيب</button>
+        <button class="btn secondary" id="btnContest">إعلان المسابقة</button>
+        <button class="btn secondary" id="btnStats">إحصائيات</button>
+        <button class="btn" id="btnFullscreen">عرض كامل</button>
+        <button class="btn secondary" id="btnClear">مسح البيانات</button>
+      </div>
+
+      <section class="rating">
+        <div class="ttl">
+          <b>تقييم المطوية</b>
+          <small id="ratingSummary">—</small>
+        </div>
+        <div class="stars" id="stars"></div>
+        <div class="rating-bar">
+          <div class="rating-fill" id="ratingFill"></div>
+        </div>
+        <div class="thanks">جزاكِ الله خيرًا على التقييم</div>
+        <small class="note">التقييم يُحفظ على هذا الجهاز فقط.</small>
+      </section>
+
+      <div class="logHead">
+        <div>
+          <h3>سجل الدخول</h3>
+          <div class="note">آخر 6 دخول (للاطلاع الكامل: إحصائيات)</div>
+        </div>
+        <span class="pill" id="logCount">0 دخول</span>
+      </div>
+
+      <div class="logList" id="logList"></div>
+    </aside>
+
+    <!-- يمين -->
+    <main class="panel">
+      <div class="topbar">
+        <div class="title">
+          <h1>رمضان مع قسم الفيزياء أحلى</h1>
+          <p>نحو علمٍ نافعٍ ونيةٍ صادقةٍ… فالعلم عبادة إذا صلحت النية.</p>
+        </div>
+        <div class="badge" id="badge">—</div>
+      </div>
+
+      <div class="stage">
+        <div class="foldWrap">
+          <div class="hint">اضغطي على أي بطاقة… ستظهر لكِ معلومة مفيدة ✨</div>
+
+          <div class="brochure" id="brochure">
+            <section class="col">
+              <div class="cap">
+                <b>قيم رمضانية بفيزياء</b>
+                <span class="tag">قيمة + مثال</span>
+              </div>
+              <div class="cards">
+                <div class="card" data-key="amanah"><h3>الأمانة العلمية</h3><p>الصدق في القياس… عبادة وأمانة.</p></div>
+                <div class="card" data-key="itqan"><h3>الإتقان</h3><p>التجربة تُتقَن خطوة خطوة… بلا تسرّع.</p></div>
+                <div class="card" data-key="sabr"><h3>الصبر</h3><p>كما يظهر الهلال تدريجيًا… تثبت النتائج تدريجيًا.</p></div>
+                <div class="card" data-key="team"><h3>التعاون</h3><p>في المختبر فريق… والنجاح للجميع.</p></div>
+              </div>
+            </section>
+
+            <section class="col">
+              <div class="cap">
+                <b>فيزياء الحياة في رمضان</b>
+                <span class="tag">سهل + يومي</span>
+              </div>
+              <div class="cards">
+                <div class="card" data-key="time"><h3>الوقت</h3><p>مواقيت الصلاة… نظام كوني يعلّمنا الانضباط.</p></div>
+                <div class="card" data-key="light"><h3>الضوء والزينة</h3><p>الانعكاس والانكسار… جمال نفهمه بعقل.</p></div>
+                <div class="card" data-key="heat"><h3>الحرارة والراحة</h3><p>الظل يقلل الإشعاع… والتهوية تزيد الراحة.</p></div>
+                <div class="card" data-key="energy"><h3>ترشيد الطاقة</h3><p>لا إسراف… نعمة الكهرباء أمانة.</p></div>
+              </div>
+            </section>
+
+            <section class="col">
+              <div class="cap">
+                <b>أسئلة ذكية سريعة</b>
+                <span class="tag">اضغطي للإجابة</span>
+              </div>
+              <div class="cards">
+                <div class="card" data-key="q1"><h3>سؤال 1</h3><p>لماذا رؤية الهلال قرب الأفق أصعب؟</p></div>
+                <div class="card" data-key="q2"><h3>سؤال 2</h3><p>لماذا تزيد الرطوبة الإحساس بالحرارة؟</p></div>
+                <div class="card" data-key="q3"><h3>سؤال 3</h3><p>لماذا السخان الكهربائي يستهلك كثيرًا؟</p></div>
+                <div class="card" data-key="q4"><h3>سؤال 4</h3><p>متى نقول إن القياس "موثوق"؟</p></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="userBadge" id="userBadge">—</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn secondary" id="btnRandom">معلومة عشوائية</button>
+          <button class="btn" id="btnQuiz">ابدئي المسابقة</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- بوابة الدخول -->
+  <div class="overlay show" id="gate">
+    <div class="modal">
+      <div class="mTop">
+        <div>
+          <h2>مرحبًا بكِ في مطوية قيم الفيزياء الرمضانية</h2>
+          <div class="note">سجّلي بياناتك… ثم ستصلك رسالة تحفيزية لطيفة قبل الدخول 🌙</div>
+        </div>
+        <button class="x" id="xGate" title="إغلاق">×</button>
+      </div>
+      <div class="mBody">
+        <div class="box">نيةٌ صالحة + علمٌ نافع = عبادة… احتسبي الأجر 🌿</div>
+        <div class="form">
+          <div><label>الاسم</label><input id="inName" placeholder="مثال: حفصة" autocomplete="off"/></div>
+          <div>
+            <label>الصفة</label>
+            <select id="inRole">
+              <option value="طالبة">طالبة</option>
+              <option value="معلمة">معلمة</option>
+              <option value="ولي أمر">ولي أمر</option>
+            </select>
+          </div>
+          <div><label>الصف / الشعبة</label><input id="inClass" placeholder="مثال: 11 علمي 2" autocomplete="off"/></div>
+          <button class="btn" id="btnEnter">دخول المطوية</button>
+          <div class="note">السجل والتقييم محفوظان على هذا الجهاز فقط.</div>
+        </div>
+      </div>
+      <div class="mBottom">
+        <span class="note">إعداد قسم الفيزياء · مدرسة العب الثانوية للبنات · 2025 - 2026</span>
+        <span class="pill">رمضان كريم</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة عامة -->
+  <div class="overlay" id="info">
+    <div class="modal">
+      <div class="mTop">
+        <h2 id="infoTitle">—</h2>
+        <button class="x" id="xInfo">×</button>
+      </div>
+      <div class="mBody" id="infoBody"></div>
+      <div class="mBottom">
+        <button class="btn secondary" id="infoContest">هل تودون المشاركة في المسابقة؟</button>
+        <button class="btn" id="infoClose">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إعلان المسابقة -->
+  <div class="overlay" id="contest">
+    <div class="modal">
+      <div class="mTop">
+        <h2>المسابقة الرمضانية</h2>
+        <button class="x" id="xContest">×</button>
+      </div>
+      <div class="mBody">
+        <div class="box">شاركي بنية طيبة… واحتسبي الأجر في نشر العلم النافع ✨</div>
+        <p><b>المسابقة:</b> 4 أسئلة قصيرة. في النهاية تظهر نتيجتك.</p>
+      </div>
+      <div class="mBottom">
+        <button class="btn secondary" id="btnNo">لاحقًا</button>
+        <button class="btn" id="btnYes">نعم أريد المشاركة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- اختبار -->
+  <div class="overlay" id="quiz">
+    <div class="modal">
+      <div class="mTop">
+        <h2 id="qTitle">المسابقة</h2>
+        <button class="x" id="xQuiz">×</button>
+      </div>
+      <div class="mBody" id="qBody"></div>
+      <div class="mBottom" id="qBottom"></div>
+    </div>
+  </div>
+
+  <!-- إحصائيات -->
+  <div class="overlay" id="stats">
+    <div class="modal">
+      <div class="mTop">
+        <h2>إحصائيات المطوية</h2>
+        <button class="x" id="xStats">×</button>
+      </div>
+      <div class="mBody" id="statsBody"></div>
+      <div class="mBottom">
+        <button class="btn secondary" id="btnExport">تصدير CSV</button>
+        <button class="btn" id="btnStatsClose">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const CONTENT = {
+    amanah:{title:"الأمانة العلمية",body:`<div class="box">الصدق في القياس… عبادة وأمانة.</div><p>في التجارب لا نُجمّل الأرقام ولا نخفي الخطأ.</p><p><b>فيزياء:</b> القياس الدقيق = تسجيل القراءة كما هي + تفسير سبب الانحراف.</p>`},
+    itqan:{title:"الإتقان",body:`<div class="box">قال ﷺ: إن الله يحب إذا عمل أحدكم عملًا أن يتقنه.</div><p>الإتقان يظهر في ضبط الأدوات وتكرار القياس وتقليل الخطأ.</p><p><b>مثال:</b> نعيد التجربة ثم نأخذ متوسطًا أقرب للصواب.</p>`},
+    sabr:{title:"الصبر",body:`<div class="box">الصبر مفتاح الفهم… والنتائج تحتاج وقتًا لتثبت.</div><p>بعض الظواهر لا تظهر من أول مرة… راجعي الخطوات وكرّري بهدوء.</p>`},
+    team:{title:"التعاون",body:`<div class="box">يد الله مع الجماعة… والتجربة أجمل بروح الفريق.</div><p>تقسيم الأدوار يقلل الأخطاء ويزيد الفهم.</p>`},
+    time:{title:"الوقت",body:`<div class="box">رمضان يعلّم الانضباط… والكون كله يعمل بانضباط.</div><p>تعاقب الليل والنهار نتيجة دوران الأرض… ومواقيت الصلاة تذكير بالنظام الكوني.</p>`},
+    light:{title:"الضوء والزينة",body:`<div class="box">الجمال علم… عندما نفهم انعكاس الضوء وانكساره.</div><p>الأسطح اللامعة تعكس الضوء… والزجاج يغيّر مساره فيظهر جمال مختلف.</p>`},
+    heat:{title:"الحرارة والراحة",body:`<div class="box">الظل يقلل الإشعاع… والتهوية تزيد الراحة.</div><p>نصائح بسيطة تغيّر يومك في رمضان.</p>`},
+    energy:{title:"ترشيد الطاقة",body:`<div class="box">ولا تُسرفوا… نعمة الكهرباء أمانة.</div><p>إطفاء الأجهزة غير المستخدمة يقلل الاستهلاك ويحفظ الموارد.</p>`},
+    q1:{title:"لماذا رؤية الهلال قرب الأفق أصعب؟",body:`<div class="box">لأن الضوء يمر عبر طبقة أكبر من الغلاف الجوي قرب الأفق.</div><p>فيتشتت أكثر وتضعف شدة الضوء والتباين.</p>`},
+    q2:{title:"لماذا تزيد الرطوبة الإحساس بالحرارة؟",body:`<div class="box">لأن تبخر العرق يبرد الجسم.</div><p>وعندما تزيد الرطوبة يقل التبخر… فيقل التبريد… فنشعر بحرارة أعلى.</p>`},
+    q3:{title:"لماذا السخان الكهربائي يستهلك كثيرًا؟",body:`<div class="box">لأنه يحول طاقة كهربائية كبيرة إلى حرارة خلال وقت طويل.</div><p>كلما زادت القدرة وزاد زمن التشغيل… زاد الاستهلاك.</p>`},
+    q4:{title:"متى نقول إن القياس موثوق؟",body:`<div class="box">عندما تتقارب القراءات مع التكرار والأداة مضبوطة والخطوات ثابتة.</div><p>النتائج المتقاربة = ثقة أعلى.</p>`}
+  };
+
+  const K_USER="ramadan_physics_user_v5";
+  const K_LOG ="ramadan_physics_log_v5";
+  const K_RATE="ramadan_physics_rate_v5";
+
+  const $=id=>document.getElementById(id);
+  let user=null;
+
+  function createSparkle(x,y){
+    const sparkle=document.createElement("div");
+    sparkle.className="sparkle";
+    sparkle.style.left=x+"px";
+    sparkle.style.top=y+"px";
+    document.body.appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),500);
+  }
+
+  function safeText(s){return (s||"").toString().trim().replace(/[<>]/g,"");}
+  function nowString(){return new Date().toLocaleString("ar-QA",{hour12:true});}
+  function openOverlay(id){$(id).classList.add("show");}
+  function closeOverlay(id){$(id).classList.remove("show");}
+
+  function setBadge(){
+    if(!user) return;
+    $("badge").textContent = `🌙 ${user.role} · ${user.name} · ${user.cls || "—"}`;
+    $("userBadge").textContent = `أهلًا ${user.name} | صفتك: ${user.role} | الصف: ${user.cls || "—"}`;
+  }
+
+  function getLog(){ try{return JSON.parse(localStorage.getItem(K_LOG)||"[]");}catch(e){return [];} }
+  function setLog(arr){ localStorage.setItem(K_LOG, JSON.stringify(arr)); }
+
+  function recordVisit(){
+    const arr=getLog();
+    arr.unshift({name:user.name, role:user.role, cls:user.cls, at: nowString()});
+    setLog(arr.slice(0, 400));
+    renderLog();
+  }
+
+  function renderLog(){
+    const arr=getLog();
+    $("logCount").textContent = `${arr.length} دخول`;
+    const box=$("logList");
+    const show = arr.slice(0,6);
+    box.innerHTML = show.length ? "" : `<div class="note">لا يوجد سجل بعد.</div>`;
+    show.forEach(item=>{
+      const el=document.createElement("div");
+      el.className="logItem";
+      el.innerHTML=`
+        <div class="top">
+          <span>${item.name}</span>
+          <span class="pill">${item.role}</span>
+        </div>
+        <div class="meta">الصف: ${item.cls || "—"}<br>الوقت: ${item.at}</div>
+      `;
+      box.appendChild(el);
+    });
+  }
+
+  function getRate(){ return Number(localStorage.getItem(K_RATE)||0); }
+  function setRate(n){
+    localStorage.setItem(K_RATE,String(n));
+    renderRate();
+    // تأثير بصري
+    for(let i=0;i<8;i++){
+      setTimeout(()=>{
+        const x=Math.random()*window.innerWidth;
+        const y=Math.random()*window.innerHeight;
+        createSparkle(x,y);
+      }, i*50);
+    }
+  }
+
+  function renderRate(){
+    const r=getRate();
+    $("ratingSummary").textContent = r ? `تم التقييم: ${r}/5` : "لم يتم التقييم بعد";
+    $("ratingFill").style.width = `${r*20}%`;
+    const wrap=$("stars");
+    wrap.innerHTML="";
+    for(let i=1;i<=5;i++){
+      const b=document.createElement("button");
+      b.className="star"+(i<=r?" on":"");
+      b.type="button";
+      b.textContent="★";
+      b.onclick=()=>setRate(i);
+      wrap.appendChild(b);
+    }
+  }
+
+  const WELCOMES=[
+    "رمضان كريم… جعل الله هذا الشهر نورًا لقلبكِ وعلمًا نافعًا في دربكِ.",
+    "تذكّري: نيةٌ صادقة تُحوّل الدراسة لعبادة… فاحتسبي الأجر.",
+    "اللهم زدنا علمًا نافعًا… واجعل فهمنا سببًا للخير والهداية.",
+    "الإتقان خُلق… والصدق العلمي أمانة… وطلب العلم رفعة."
+  ];
+
+  function showWelcomeModal(){
+    const msg=WELCOMES[Math.floor(Math.random()*WELCOMES.length)];
+    $("infoTitle").textContent="رسالة ترحيب";
+    $("infoBody").innerHTML=`
+      <div class="box">أهلًا وسهلًا يا ${user.name} 🌙</div>
+      <p>${msg}</p>
+      <p><b>إعداد:</b> قسم الفيزياء — مدرسة العب الثانوية للبنات — 2025 - 2026.</p>
+    `;
+    openOverlay("info");
+  }
+
+  function openCard(key){
+    const item=CONTENT[key];
+    if(!item) return;
+    $("infoTitle").textContent=item.title;
+    $("infoBody").innerHTML=item.body;
+    
+    // تأثير بصري عند فتح البطاقة
+    createSparkle(100,100);
+    setTimeout(()=>createSparkle(200,200),100);
+    
+    openOverlay("info");
+  }
+
+  function randomCard(){
+    const keys=Object.keys(CONTENT);
+    openCard(keys[Math.floor(Math.random()*keys.length)]);
+  }
+
+  const QUIZ=[
+    {q:"لماذا رؤية الهلال قرب الأفق أصعب؟",a:["لأن الضوء يمر عبر طبقة أكبر من الغلاف الجوي فيتشتت أكثر","لأن القمر يختفي نهائيًا قرب الأفق","لأن العين لا ترى في الأفق"],correct:0},
+    {q:"لماذا تزيد الرطوبة الإحساس بالحرارة؟",a:["لأن تبخر العرق يقل فيضعف التبريد","لأن الهواء يصبح أثقل دائمًا","لأن الشمس تقترب"],correct:0},
+    {q:"كيف نزيد موثوقية القياس؟",a:["نكرر القياس ونضبط الأداة ونثبت الخطوات","نكتب رقمًا واحدًا فقط","نغير الأداة كل مرة"],correct:0},
+    {q:"لماذا ترشيد الكهرباء مهم؟",a:["لأنه يقلل الاستهلاك ويحفظ الموارد","لأنه يمنع الضوء تمامًا","لأنه يوقف الأجهزة للأبد"],correct:0}
+  ];
+  let qi=0, score=0;
+
+  function startQuiz(){
+    qi=0; score=0;
+    renderQuiz();
+    openOverlay("quiz");
+  }
+
+  function renderQuiz(){
+    const item=QUIZ[qi];
+    $("qTitle").textContent=`سؤال ${qi+1} من ${QUIZ.length}`;
+    $("qBody").innerHTML=`<div class="box">${item.q}</div>`;
+    const bottom=$("qBottom");
+    bottom.innerHTML="";
+    item.a.forEach((choice, idx)=>{
+      const b=document.createElement("button");
+      b.className="btn secondary";
+      b.textContent=choice;
+      b.style.fontSize = "16px";
+      b.style.padding = "12px 16px";
+      b.onclick=()=>{
+        // تأثير بصري عند الإجابة
+        if(idx===item.correct){
+          score++;
+          createSparkle(b.offsetLeft+50, b.offsetTop+20);
+        }
+        qi++;
+        if(qi>=QUIZ.length) finishQuiz();
+        else renderQuiz();
+      };
+      bottom.appendChild(b);
+    });
+  }
+
+  function finishQuiz(){
+    $("qTitle").textContent="النتيجة";
+    $("qBody").innerHTML=`
+      <div class="box">أحسنتِ يا ${user.name} 🌙</div>
+      <p>نتيجتك: <b>${score}</b> من <b>${QUIZ.length}</b></p>
+      <p class="note">شاركي العلم بلطف… واحتسبي الأجر في نشر الفائدة.</p>
+    `;
+    $("qBottom").innerHTML=`
+      <button class="btn secondary" onclick="closeOverlay('quiz')">إغلاق</button>
+      <button class="btn" onclick="startQuiz()">إعادة المحاولة</button>
+    `;
+  }
+
+  /* ===== إحصائيات ===== */
+  function buildStats(){
+    const arr=getLog();
+    const total=arr.length;
+    const lastTime = total ? arr[0].at : "—";
+
+    const byRole = {};
+    const byClass = {};
+    arr.forEach(x=>{
+      byRole[x.role]=(byRole[x.role]||0)+1;
+      byClass[x.cls]=(byClass[x.cls]||0)+1;
+    });
+
+    const roleLines = Object.entries(byRole)
+      .sort((a,b)=>b[1]-a[1])
+      .map(([k,v])=>`<div class="statRow"><span>${k}</span><span>${v}</span></div>`)
+      .join("") || `<div class="note">لا يوجد بيانات بعد.</div>`;
+
+    const classLines = Object.entries(byClass)
+      .sort((a,b)=>b[1]-a[1])
+      .slice(0,10)
+      .map(([k,v])=>`<div class="statRow"><span>${k||"—"}</span><span>${v}</span></div>`)
+      .join("") || `<div class="note">لا يوجد بيانات بعد.</div>`;
+
+    const last20 = arr.slice(0,20).map((x,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td>${x.name}</td>
+        <td>${x.role}</td>
+        <td>${x.cls||"—"}</td>
+        <td>${x.at}</td>
+      </tr>
+    `).join("");
+
+    $("statsBody").innerHTML=`
+      <div class="box">هذه الإحصائيات محفوظة على هذا الجهاز فقط.</div>
+
+      <div class="grid2">
+        <div class="statRow"><span>إجمالي الدخول</span><span>${total}</span></div>
+        <div class="statRow"><span>آخر دخول</span><span>${lastTime}</span></div>
+      </div>
+
+      <h3 style="font-family:var(--H); margin:16px 0 10px; color:var(--deep); font-size:20px;">حسب الصفة</h3>
+      <div class="grid2">${roleLines}</div>
+
+      <h3 style="font-family:var(--H); margin:16px 0 10px; color:var(--deep); font-size:20px;">حسب الصف (أعلى 10)</h3>
+      <div class="grid2">${classLines}</div>
+
+      <h3 style="font-family:var(--H); margin:16px 0 10px; color:var(--deep); font-size:20px;">آخر 20 دخول</h3>
+      <table class="table">
+        <thead>
+          <tr><th>#</th><th>الاسم</th><th>الصفة</th><th>الصف</th><th>الوقت</th></tr>
+        </thead>
+        <tbody>
+          ${last20 || `<tr><td colspan="5">لا يوجد بيانات.</td></tr>`}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function exportCSV(){
+    const arr=getLog();
+    const rows=[["name","role","class","time"]];
+    arr.forEach(x=>rows.push([x.name,x.role,x.cls||"",x.at]));
+    const csv = rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download="ramadan_physics_log.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  /* ===== أحداث ===== */
+  document.querySelectorAll(".card").forEach(c=>{
+    c.addEventListener("click", (e)=>{
+      openCard(c.dataset.key);
+      // تأثير النقر
+      c.style.transform="scale(0.98)";
+      setTimeout(()=>c.style.transform="",150);
+    });
+  });
+
+  $("btnRandom").onclick=randomCard;
+  $("btnQuiz").onclick=()=>openOverlay("contest");
+  $("btnWelcome").onclick=()=>{ if(!user){openOverlay("gate"); return;} showWelcomeModal(); };
+  $("btnContest").onclick=()=>openOverlay("contest");
+
+  $("btnStats").onclick=()=>{
+    buildStats();
+    openOverlay("stats");
+  };
+  $("xStats").onclick=()=>closeOverlay("stats");
+  $("btnStatsClose").onclick=()=>closeOverlay("stats");
+  $("btnExport").onclick=exportCSV;
+
+  $("btnYes").onclick=()=>{ closeOverlay("contest"); startQuiz(); };
+  $("btnNo").onclick=()=>closeOverlay("contest");
+  $("xContest").onclick=()=>closeOverlay("contest");
+
+  $("xInfo").onclick=()=>closeOverlay("info");
+  $("infoClose").onclick=()=>closeOverlay("info");
+  $("infoContest").onclick=()=>{ closeOverlay("info"); openOverlay("contest"); };
+
+  $("xQuiz").onclick=()=>closeOverlay("quiz");
+
+  $("btnFullscreen").onclick=()=>{
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  };
+
+  $("btnClear").onclick=()=>{
+    localStorage.removeItem(K_LOG);
+    localStorage.removeItem(K_RATE);
+    localStorage.removeItem(K_USER);
+    renderLog(); renderRate();
+    openOverlay("gate");
+  };
+
+  $("xGate").onclick=()=>closeOverlay("gate");
+
+  $("btnEnter").onclick=()=>{
+    const name=safeText($("inName").value) || "زائرة كريمة";
+    const role=safeText($("inRole").value) || "طالبة";
+    const cls =safeText($("inClass").value) || "—";
+    user={name, role, cls};
+    localStorage.setItem(K_USER, JSON.stringify(user));
+    setBadge();
+    recordVisit();
+    closeOverlay("gate");
+    setTimeout(showWelcomeModal,300);
+  };
+
+  /* ========== JS لحساب VH الحقيقي ========== */
+  function setRealVH() {
+    const vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+    
+    // إصلاح ارتفاع الـ wrap
+    const wrap = document.querySelector('.wrap');
+    if (wrap) {
+        wrap.style.height = `${window.innerHeight - 36}px`; // ناقص padding
+    }
+    
+    // تحديث ارتفاعات العناصر الديناميكية
+    const stage = document.querySelector('.stage');
+    if (stage) {
+        stage.style.height = `${window.innerHeight - 180}px`;
+    }
+    
+    const logList = document.querySelector('.logList');
+    if (logList) {
+        logList.style.height = `${window.innerHeight - 650}px`;
+    }
+  }
+
+  // تشغيل عند التحميل وعند تغيير حجم النافذة
+  window.addEventListener('load', setRealVH);
+  window.addEventListener('resize', setRealVH);
+  window.addEventListener('orientationchange', setRealVH);
+
+  function init(){
+    renderRate();
+    renderLog();
+    try{
+      const saved=JSON.parse(localStorage.getItem(K_USER)||"null");
+      if(saved && saved.name){
+        user=saved;
+        setBadge();
+        closeOverlay("gate");
+      }else{
+        openOverlay("gate");
+      }
+    }catch(e){
+      openOverlay("gate");
+    }
+    
+    // تشغيل حساب VH بعد التحميل
+    setTimeout(setRealVH, 100);
+  }
+  init();
+</script>
+
+</body>
+</html>
